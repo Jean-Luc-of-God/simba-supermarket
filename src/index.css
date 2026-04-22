@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+:root {
+  --simba-orange: #FF7A00;
+  --simba-orange-light: #FF9E40;
+  --simba-orange-glow: rgba(255, 122, 0, 0.4);
+  --dark-bg: #121212;
+  --dark-card: #1E1E1E;
+  --pure-white: #ffffff;
+  --off-white: #FAF9F6;
+  --gray-bg: #F5F5F7;
+  --gray-text: #8A8A8E;
+  
+  --shadow-soft: 0 10px 40px rgba(0,0,0,0.05);
+  --shadow-pop: 0 16px 40px rgba(255, 122, 0, 0.2);
+  --shadow-dropdown: 0 16px 32px rgba(0,0,0,0.12);
+  
+  --trans-fast: 0.2s ease-out;
+  --trans-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --trans-slow: 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--off-white);
+  color: var(--dark-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(255, 122, 0, 0); }
+  100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(255, 122, 0, 0); }
+}
+
+.animate-slide {
+  animation: slideUp var(--trans-slow) forwards;
+}
+
+/* Base Styles */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.text-orange { color: var(--simba-orange); }
+.bg-orange { background: var(--simba-orange); }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--gray-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--simba-orange-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--simba-orange);
+}
